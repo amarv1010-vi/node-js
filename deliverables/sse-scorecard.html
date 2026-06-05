@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise SSE Evaluation Scorecard</title>
+<style>
+  :root{
+    --ink:#1a2230;
+    --muted:#5b6675;
+    --line:#d7dde6;
+    --soft:#f4f6f9;
+    --a:#0b5cab;      /* vendor A accent */
+    --b:#5a6472;      /* vendor B accent */
+    --win:#0b7a4b;
+    --winbg:#e9f5ef;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:#e9edf2;
+    font-size:12px;
+    line-height:1.35;
+  }
+  .page{
+    width:8.5in;
+    min-height:11in;
+    margin:18px auto;
+    background:#fff;
+    padding:0.5in 0.55in;
+    box-shadow:0 2px 14px rgba(0,0,0,.12);
+  }
+  header{
+    border-bottom:2px solid var(--ink);
+    padding-bottom:8px;
+    margin-bottom:10px;
+  }
+  h1{font-size:19px;margin:0 0 2px;letter-spacing:.2px;}
+  .sub{color:var(--muted);font-size:11px;margin:0;}
+  .intro{
+    font-size:10.5px;color:var(--muted);
+    margin:8px 0 10px;
+    display:flex;gap:14px;
+  }
+  .intro div{flex:1;}
+  .intro b{color:var(--ink);}
+  table{width:100%;border-collapse:collapse;margin-top:4px;}
+  thead th{
+    background:var(--soft);
+    border-bottom:1.5px solid var(--line);
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.4px;
+    color:var(--muted);
+    padding:6px 6px;
+    text-align:center;
+    vertical-align:bottom;
+  }
+  thead th.crit{text-align:left;width:30%;}
+  thead th.va{color:var(--a);}
+  thead th.vb{color:var(--b);}
+  tbody td{
+    border-bottom:1px solid var(--line);
+    padding:5px 6px;
+    vertical-align:middle;
+  }
+  td.crit{width:30%;}
+  td.crit .name{font-weight:600;font-size:11.5px;}
+  td.crit .desc{color:var(--muted);font-size:9.5px;line-height:1.25;margin-top:1px;}
+  td.wt{text-align:center;font-weight:600;width:7%;color:var(--ink);}
+  td.cell{text-align:center;width:9%;}
+  td.contrib{text-align:center;width:8%;color:var(--muted);font-size:10px;}
+  input.score{
+    width:38px;height:24px;text-align:center;
+    border:1px solid var(--line);border-radius:5px;
+    font-size:12px;font-weight:600;color:var(--ink);
+    background:#fff;
+  }
+  input.score:focus{outline:2px solid var(--a);border-color:var(--a);}
+  .colA{background:#f6fafd;}
+  .colB{background:#fafbfc;}
+  tfoot td{padding:8px 6px;font-size:12px;border-top:2px solid var(--ink);}
+  tfoot .lbl{font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:11px;}
+  .total{font-size:17px;font-weight:800;text-align:center;}
+  .totalA{color:var(--a);}
+  .totalB{color:var(--b);}
+  .winrow td{padding-top:6px;border:none;}
+  .winner{
+    display:inline-block;background:var(--winbg);color:var(--win);
+    font-weight:700;font-size:11px;border-radius:20px;padding:3px 12px;
+    border:1px solid #bfe3d2;
+  }
+  .scale{font-size:9.5px;color:var(--muted);margin-top:2px;}
+  .legend{
+    display:flex;justify-content:space-between;gap:12px;
+    margin-top:12px;font-size:9.5px;color:var(--muted);
+    border-top:1px solid var(--line);padding-top:8px;
+  }
+  .legend ul{margin:2px 0 0;padding-left:14px;}
+  .legend li{margin-bottom:1px;}
+  .note{font-size:9px;color:var(--muted);margin-top:10px;font-style:italic;}
+  @media print{
+    body{background:#fff;font-size:11px;}
+    .page{margin:0;box-shadow:none;width:auto;min-height:auto;padding:0.35in 0.4in;}
+    input.score{border:1px solid #c4ccd6;}
+    @page{size:Letter;margin:0.35in;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Enterprise SSE Evaluation Scorecard</h1>
+    <p class="sub">Security Service Edge / SASE platform assessment &mdash; weighted against enterprise outcome criteria</p>
+  </header>
+
+  <div class="intro">
+    <div><b>How to read this.</b> Each dimension reflects an outcome the enterprise must own day to day. Weights total 100 and were set against operational impact for an organization that already runs an SD-WAN fabric and a cloud DNS-security on-ramp.</div>
+    <div><b>Scoring.</b> Each platform is rated 1&ndash;5 per dimension. Weighted contribution is the dimension weight scaled by the score. Totals update live and are normalized to a 100-point scale so results stay comparable across edits.</div>
+  </div>
+
+  <table id="card">
+    <thead>
+      <tr>
+        <th class="crit">Evaluation dimension</th>
+        <th>Weight</th>
+        <th class="va" colspan="2">Cisco Secure Access</th>
+        <th class="vb" colspan="2">Palo Alto Prisma Access</th>
+      </tr>
+      <tr>
+        <th class="crit"></th>
+        <th></th>
+        <th class="va">Score</th><th class="va">Wt&nbsp;pts</th>
+        <th class="vb">Score</th><th class="vb">Wt&nbsp;pts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- rows injected: data-weight, default scores -->
+    </tbody>
+    <tfoot>
+      <tr>
+        <td class="crit lbl">Weighted total (of 100)</td>
+        <td class="wt" id="wsum">100</td>
+        <td class="total totalA" colspan="2" id="totA">0</td>
+        <td class="total totalB" colspan="2" id="totB">0</td>
+      </tr>
+      <tr class="winrow">
+        <td colspan="2"></td>
+        <td colspan="4"><span class="winner" id="winner">&nbsp;</span></td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="legend">
+    <div style="flex:1.4">
+      <b>Dimension intent</b>
+      <ul>
+        <li><b>WAN-edge on-ramp</b> &mdash; how branch traffic reaches the security cloud and who orchestrates and owns that path</li>
+        <li><b>DNS-layer security</b> &mdash; resolve-time enforcement that blocks destinations before a session is built</li>
+        <li><b>Private access / ZTNA</b> &mdash; least-privilege reach to internal apps without lateral exposure</li>
+        <li><b>Experience assurance</b> &mdash; end-to-end path and application visibility across the internet and SaaS not just inside the tunnel</li>
+      </ul>
+    </div>
+    <div style="flex:1">
+      <b>Score scale</b>
+      <ul>
+        <li>5 &mdash; native, proven, single operational plane</li>
+        <li>4 &mdash; strong, fully supported</li>
+        <li>3 &mdash; supported with added integration effort</li>
+        <li>2 &mdash; partial or workaround</li>
+        <li>1 &mdash; gap or third-party dependency</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="note">Scores reflect a live evaluation of platform behavior in the customer environment. Where a dimension was not yet validated hands-on it should be re-scored against observed results before this sheet is shared.</p>
+</div>
+
+<script>
+  // weight + default scores per dimension. Weights sum to 100.
+  const rows = [
+    {k:"WAN-edge on-ramp integration", d:"Branch on-ramp to the security cloud and ownership of that path end to end", w:16, a:5, b:3},
+    {k:"DNS-layer security efficacy", d:"Resolve-time blocking and request-level control before a connection is built", w:14, a:5, b:3},
+    {k:"Private-application access and ZTNA model", d:"Least-privilege reach to internal apps with clientless and client-based options", w:14, a:5, b:4},
+    {k:"Experience assurance", d:"End-to-end path and application visibility across internet and SaaS", w:13, a:5, b:4},
+    {k:"Secure web gateway and threat defense", d:"Inline web inspection and threat prevention for outbound traffic", w:11, a:4, b:5},
+    {k:"Cloud firewall (FWaaS)", d:"Cloud-delivered firewalling and segmentation for site and user traffic", w:8, a:4, b:5},
+    {k:"CASB and data protection", d:"SaaS control and data-loss prevention across managed and unmanaged use", w:10, a:4, b:5},
+    {k:"Unified policy and operational model", d:"One policy and management surface across the platform services", w:8, a:4, b:4},
+    {k:"Remote-user access and client footprint", d:"Remote-worker secure access and roaming protection from the endpoint", w:6, a:4, b:4},
+  ];
+
+  const tbody = document.querySelector("#card tbody");
+  rows.forEach((r,i)=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      `<td class="crit"><div class="name">${r.k}</div><div class="desc">${r.d}</div></td>
+       <td class="wt">${r.w}</td>
+       <td class="cell colA"><input class="score" data-v="a" data-i="${i}" type="number" min="1" max="5" step="1" value="${r.a}"></td>
+       <td class="contrib colA" id="ca${i}">0</td>
+       <td class="cell colB"><input class="score" data-v="b" data-i="${i}" type="number" min="1" max="5" step="1" value="${r.b}"></td>
+       <td class="contrib colB" id="cb${i}">0</td>`;
+    tbody.appendChild(tr);
+  });
+
+  function clamp(n){ n = parseFloat(n); if(isNaN(n)) return 0; return Math.max(1, Math.min(5, n)); }
+
+  function recalc(){
+    let totA=0, totB=0;
+    rows.forEach((r,i)=>{
+      const ai = document.querySelector(`input[data-v="a"][data-i="${i}"]`);
+      const bi = document.querySelector(`input[data-v="b"][data-i="${i}"]`);
+      const av = clamp(ai.value), bv = clamp(bi.value);
+      const ca = r.w * av / 5, cb = r.w * bv / 5;
+      document.getElementById("ca"+i).textContent = ca.toFixed(1);
+      document.getElementById("cb"+i).textContent = cb.toFixed(1);
+      totA += ca; totB += cb;
+    });
+    document.getElementById("totA").textContent = totA.toFixed(1);
+    document.getElementById("totB").textContent = totB.toFixed(1);
+    const win = document.getElementById("winner");
+    if(totA>totB){ win.textContent = `Leading platform: Cisco Secure Access  (+${(totA-totB).toFixed(1)} pts)`; win.style.display="inline-block"; }
+    else if(totB>totA){ win.textContent = `Leading platform: Palo Alto Prisma Access  (+${(totB-totA).toFixed(1)} pts)`; win.style.display="inline-block"; }
+    else { win.textContent = "Platforms tied"; win.style.display="inline-block"; }
+  }
+
+  document.querySelectorAll("input.score").forEach(el=>{
+    el.addEventListener("input", recalc);
+    el.addEventListener("change", ()=>{ el.value = clamp(el.value); recalc(); });
+  });
+  recalc();
+</script>
+</body>
+</html>
